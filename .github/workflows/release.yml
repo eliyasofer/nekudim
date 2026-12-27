@@ -1,0 +1,21 @@
+name: release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [release.txt]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          read VER BASE SHA < release.txt
+          gh release download "$BASE" -p Nekudim-Setup.exe -D base
+          mkdir out
+          python3 applypatch.py base/Nekudim-Setup.exe release.patch out/Nekudim-Setup.exe "$SHA"
+          gh release create "$VER" out/Nekudim-Setup.exe --latest --title "נקודים ${VER#v}" --notes "פרטים ורכישה: https://eliyasofer.github.io/nekudim/"
