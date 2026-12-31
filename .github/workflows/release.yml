@@ -18,4 +18,4 @@ jobs:
           gh release download "$BASE" -p Nekudim-Setup.exe -D base
           mkdir out
           python3 applypatch.py base/Nekudim-Setup.exe release.patch out/Nekudim-Setup.exe "$SHA"
-          gh release create "$VER" out/Nekudim-Setup.exe --latest --title "נקודים ${VER#v}" --notes "פרטים ורכישה: https://eliyasofer.github.io/nekudim/"
+          gh release create "$VER" out/Nekudim-Setup.exe --latest --title "נקודים ${VER#v}" --notes "פרטים ורכישה: https://eliyasofer.github.io/nekudim/" || gh release upload "$VER" out/Nekudim-Setup.exe --clobber
